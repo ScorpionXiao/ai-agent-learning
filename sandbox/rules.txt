@@ -1,0 +1,4 @@
+R1: If a query clearly refers to a real airport and our search returns 0 results, flag it as a potential recall issue and verify whether the airport is within our supported scope.
+R2: If both our search and the competitor return results, a difference in result counts alone does not indicate a search quality issue.
+R3: Competitor results can help verify airport names and codes. A competitor returning results alone is insufficient to confirm an issue with our search.
+R4: If the query contains meaningless random characters and both searches return 0 results, classify it as an invalid query requiring no action.

@@ -1,0 +1,11 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Editor
+.idea/
+
+# Secrets and local settings: never commit these
+.env
+.claude/settings.local.json

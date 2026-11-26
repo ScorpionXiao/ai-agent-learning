@@ -1,0 +1,10 @@
+2026-07-03 query="浦东机场" results=0 lang=zh
+2026-07-03 query="首都机场" results=2 lang=zh
+2026-07-03 query="广州白云机场" results=0 lang=zh
+2026-07-03 query="东京羽田机场" results=1 lang=zh
+2026-07-03 query="Heathrow Airport" results=0 lang=en
+2026-07-03 query="上海" results=3 lang=zh
+2026-07-03 query="北京" results=3 lang=zh
+2026-07-03 query="虹桥机场" results=0 lang=zh
+2026-07-03 query="Chengdu Tianfu Airport" results=1 lang=en
+2026-07-03 query="asdfgh123" results=0 lang=en
