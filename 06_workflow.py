@@ -111,7 +111,8 @@ ATTRIBUTE_SYSTEM = ("You are an analyst for a flight search business. "
                     "You will also receive evidence lines found for the user's search term. "
                     "Lines from search_log.txt are our own search records; "
                     "lines from competitor.txt are a competitor's results for the same term. "
-                    "You will receive rule findings. Each finding is a summary from our rule of queries"
+                    "You will receive rule findings. The finding was computed by code from the result counts, it is reliable about the numbers, "
+                    "and the word 'possible' means it still needs confirming."
                     "")
 
 ATTRIBUTE_SCHEMA = {
@@ -120,7 +121,15 @@ ATTRIBUTE_SCHEMA = {
         "cause": {
             "type": "string",
             "enum": ["missing_data", "query_not_understood", "ranking_issue", "invalid_query", "no_fault", "undetermined"],           # TODO 2: your list of causes
-            "description": "...",    # TODO 2: one line defining each cause
+            "description": "missing_data: the place is real but is not in our search data. "
+                           "Choose when we returned 0 results and the competitor returned the place the user wanted. "
+                           
+                           "query_not_understood: "
+                           "ranking_issue: "
+                           "invalid_query: the search term is not a real place, e.g. random characters. "
+                           "Choose when both we and the competitor returned 0 results. "
+                           "no_fault: "
+                           "undetermined: ",    # TODO 2: one line defining each cause
         },
         "explanation": {
             "type": "string",
