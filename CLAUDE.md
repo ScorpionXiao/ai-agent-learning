@@ -53,8 +53,8 @@ Target feature list, which the stages below build toward:
 | 0 | Tools, agent loop, human approval, search tool (`03_agent_loop.py`) | done |
 | 1 | 信息提取 with structured output (`04_extract.py`) and a labelled eval (`05_eval.py`) | done |
 | 2 | Four-node workflow in plain Python with a state dict and two branches (`06_workflow.py`) | done |
-| 3 | The same workflow in LangGraph (`07_graph.py`) | **in progress** |
-| 4 | Several evidence sources with one result schema; crawling; Elasticsearch basics | not started |
+| 3 | The same workflow in LangGraph (`07_graph.py`) | done |
+| 4 | Several evidence sources with one result schema; crawling; Elasticsearch basics | **in progress** |
 | 5 | Verify -> feedback -> retry -> hand off to a human | not started |
 | 6 | Case storage in SQL with replay; rules as a Skill | not started |
 | 7 | Batch runs and accuracy on a larger labelled set | not started |
@@ -63,23 +63,20 @@ Target feature list, which the stages below build toward:
 
 Keep this section up to date: rewrite it whenever a step is finished.
 
-Stage 3, Exercise 9, part 4 of 4, in `07_graph.py`. Parts 1 to 3 work: the
-graph runs extract -> retrieve -> rules, with a Conditional Edge to a
-`no_query` node. Still to write, by imitating what is already in the file:
+Stage 3 was finished on 2026-12-02: `07_graph.py` runs all four nodes in
+LangGraph with two Conditional Edges and three endings (`attributed`,
+`needs_human`, `no_query`).
 
-1. Add `cause: str` and `explanation: str` to `State`.
-2. Add nodes `mark_needs_human` and `mark_attributed` (copies of
-   `mark_no_query` with a different status).
-3. Add a router `route_after_rules`: returns `"needs_human"` when
-   `state["finding"] == "insufficient_evidence"`, otherwise `"attribute"`.
-4. Register nodes `"attribute"` (`wf.attribute_node`), `"needs_human"`,
-   `"attributed"`.
-5. Replace the `("rules", END)` edge with a conditional edge after `"rules"`,
-   then add `attribute -> attributed -> END` and `needs_human -> END`.
-6. Test with three feedbacks; expected statuses `attributed`, `needs_human`,
-   `no_query`.
+Stage 4, Exercise 10, part 1, in a new file `08_sources.py`: write
+`own_log_source(query)`, which looks the query up in
+`sandbox/search_log.txt` and returns a dict in the unified shape
 
-After that Stage 3 is complete and Stage 4 begins.
+    {"source": "own_log", "query": ..., "language": ...,
+     "found": bool, "result_count": int | None, "top": str | None}
+
+A `parse_line` helper (regular expressions) was given to me; the function
+around it is mine to write. Next parts: the same shape for the competitor
+source, then the catalog, then using these sources in the retrieve node.
 
 Small open items: `complaint_type` has a value spelled `stale-data` where the
 others use underscores; rerun `05_eval.py` after any change to `04_extract.py`.
