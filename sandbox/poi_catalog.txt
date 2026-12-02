@@ -1,0 +1,7 @@
+code=PVG name="上海浦东国际机场" city="上海"
+code=SHA name="上海虹桥国际机场" city="上海"
+code=PEK name="北京首都国际机场" city="北京"
+code=PKX name="北京大兴国际机场" city="北京"
+code=HND name="东京羽田机场" city="东京"
+code=LHR name="伦敦希思罗机场" city="伦敦"
+code=TFU name="成都天府国际机场" city="成都"
