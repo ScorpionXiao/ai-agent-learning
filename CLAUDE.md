@@ -67,16 +67,20 @@ Stage 3 was finished on 2026-12-02: `07_graph.py` runs all four nodes in
 LangGraph with two Conditional Edges and three endings (`attributed`,
 `needs_human`, `no_query`).
 
-Stage 4, Exercise 10, part 1, in a new file `08_sources.py`: write
-`own_log_source(query)`, which looks the query up in
-`sandbox/search_log.txt` and returns a dict in the unified shape
+Stage 4, Exercise 10, in `08_sources.py`. Every evidence source returns a
+dict in one unified shape:
 
     {"source": "own_log", "query": ..., "language": ...,
      "found": bool, "result_count": int | None, "top": str | None}
 
-A `parse_line` helper (regular expressions) was given to me; the function
-around it is mine to write. Next parts: the same shape for the competitor
-source, then the catalog, then using these sources in the retrieve node.
+Part 1 is done: `own_log_source(query)` works (a `parse_line` helper using
+regular expressions was given to me).
+
+Part 2, current: write `competitor_source(query)` by imitating
+`own_log_source`. It reads `sandbox/competitor.txt`, uses the source name
+`"competitor"`, and `language` is always None because that file has no
+`lang` field. Next parts: the catalog source, then using these sources in
+the retrieve node.
 
 Small open items: `complaint_type` has a value spelled `stale-data` where the
 others use underscores; rerun `05_eval.py` after any change to `04_extract.py`.
