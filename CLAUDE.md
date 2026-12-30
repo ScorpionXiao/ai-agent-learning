@@ -73,14 +73,20 @@ dict in one unified shape:
     {"source": "own_log", "query": ..., "language": ...,
      "found": bool, "result_count": int | None, "top": str | None}
 
-Part 1 is done: `own_log_source(query)` works (a `parse_line` helper using
-regular expressions was given to me).
+Done on 2026-12-29 (I asked Claude to finish this part so I could see the
+whole thing): `08_sources.py` has three sources (`own_log_source` written by
+me, `competitor_source`, `catalog_source`) and `gather_evidence(query)`.
+`09_graph_sources.py` is the LangGraph workflow fed by these sources: only
+`retrieve` and `rules` changed, and the rules no longer need regular
+expressions. Retrieval, rules and routing were tested without the model.
 
-Part 2, current: write `competitor_source(query)` by imitating
-`own_log_source`. It reads `sandbox/competitor.txt`, uses the source name
-`"competitor"`, and `language` is always None because that file has no
-`lang` field. Next parts: the catalog source, then using these sources in
-the retrieve node.
+Current step: run `09_graph_sources.py` myself (needs the API key) and
+compare its six results with `06_workflow.py`. Then read `rule_node` in
+`09_graph_sources.py` next to the one in `06_workflow.py` and be able to
+say what the unified shape made simpler.
+
+Next: replace the inside of one source with a real web request (crawling
+basics), then Elasticsearch basics for the log source.
 
 Small open items: `complaint_type` has a value spelled `stale-data` where the
 others use underscores; rerun `05_eval.py` after any change to `04_extract.py`.
@@ -95,6 +101,8 @@ others use underscores; rerun `05_eval.py` after any change to `04_extract.py`.
 | `05_eval.py` | 13 labelled cases; prints mismatches and a score per field |
 | `06_workflow.py` | The four node functions and `run(feedback)` in plain Python |
 | `07_graph.py` | The LangGraph version; imports the node functions from `06_workflow.py` |
+| `08_sources.py` | Evidence sources that all answer in one six-key shape, plus `gather_evidence` |
+| `09_graph_sources.py` | The LangGraph workflow using `08_sources.py` for retrieval |
 | `sandbox/search_log.txt` | Made-up records of our own search: query, result count, top result |
 | `sandbox/competitor.txt` | Made-up competitor results for the same queries |
 | `sandbox/poi_catalog.txt` | Made-up list of airports we have in our data |
