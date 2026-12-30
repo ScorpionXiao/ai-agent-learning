@@ -1,0 +1,30 @@
+2026-07-03 query="广州白云机场" results=0 top="" lang=zh
+2026-07-03 query="深圳宝安机场" results=0 top="" lang=zh
+2026-07-03 query="曼谷素万那普机场" results=0 top="" lang=zh
+2026-07-03 query="Dubai International Airport" results=0 top="" lang=en
+2026-07-03 query="昆明长水机场" results=0 top="" lang=zh
+2026-07-03 query="San Francisco Airport" results=0 top="" lang=en
+2026-07-03 query="浦东机场" results=0 top="" lang=zh
+2026-07-03 query="Heathrow Airport" results=0 top="" lang=en
+2026-07-03 query="萧山机场" results=0 top="" lang=zh
+2026-07-03 query="肯尼迪机场" results=0 top="" lang=zh
+2026-07-03 query="咸阳机厂" results=0 top="" lang=zh
+2026-07-03 query="禄口机场" results=0 top="" lang=zh
+2026-07-03 query="Changi Airport" results=0 top="" lang=en
+2026-07-03 query="戴高乐机场" results=0 top="" lang=zh
+2026-07-03 query="首都机场" results=2 top="北京大兴国际机场 PKX" lang=zh
+2026-07-03 query="成都双流机场" results=2 top="成都天府国际机场 TFU" lang=zh
+2026-07-03 query="成田机场" results=3 top="东京羽田机场 HND" lang=zh
+2026-07-03 query="虹桥机场" results=2 top="上海浦东国际机场 PVG" lang=zh
+2026-07-03 query="东京羽田机场" results=1 top="东京羽田机场 HND" lang=zh
+2026-07-03 query="大兴机场" results=1 top="北京大兴国际机场 PKX" lang=zh
+2026-07-03 query="三亚凤凰机场" results=1 top="三亚凤凰国际机场 SYX" lang=zh
+2026-07-03 query="上海" results=3 top="上海" lang=zh
+2026-07-03 query="北京" results=3 top="北京" lang=zh
+2026-07-03 query="天府机场" results=1 top="成都天府国际机场 TFU" lang=zh
+2026-07-03 query="仁川机场" results=1 top="首尔仁川国际机场 ICN" lang=zh
+2026-07-03 query="asdfgh123" results=0 top="" lang=en
+2026-07-03 query="qqqwwweee" results=0 top="" lang=en
+2026-07-03 query="zxcvbnm99" results=0 top="" lang=en
+2026-07-03 query="伊宁机场" results=0 top="" lang=zh
+2026-07-03 query="林芝机场" results=0 top="" lang=zh

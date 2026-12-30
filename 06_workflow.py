@@ -185,7 +185,7 @@ ATTRIBUTE_SCHEMA = {
                                 "Choose when we returned 0 results and poi_catalog.txt does have the airport. "
 
                 "ranking_issue: we returned results, but the first one is not the place the user wanted. "
-                "Choose when our top result in search_log.txt is a different place from the competitor's top result. "
+                "Choose when our top result is a different place from the one the user searched for. "
 
                 "invalid_query: the search term is not a real place, e.g. random characters. "
                 "Choose when both we and the competitor returned 0 results. "
@@ -193,7 +193,7 @@ ATTRIBUTE_SCHEMA = {
                 # STEP 1b: finish "Choose when". Do not compare result counts
                 #          (rule R2). Compare the top results.
                 "no_fault: we returned results and the place is real. "
-                "Choose when the top result of ours and competitor's is the same. "
+                "Choose when our top result is the place the user searched for, even if the competitor's is different. "
 
                 # STEP 1c: when should the model refuse to pick any other?
                 "undetermined: None of above, or the evidence lines contradict each other. Will need human to determine "

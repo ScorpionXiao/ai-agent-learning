@@ -9,3 +9,6 @@ __pycache__/
 # Secrets and local settings: never commit these
 .env
 .claude/settings.local.json
+
+# Saved cases, created by 14_case_store.py
+*.db
